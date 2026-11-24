@@ -1,0 +1,97 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formError {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(230, 151, 154, 0.4);
+  background: rgba(230, 151, 154, 0.09);
+  color: var(--rose);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* Password field with a reveal toggle pinned inside the control */
+.pwField input {
+  padding-right: 48px;
+}
+
+.pwWrap {
+  position: relative;
+}
+
+.reveal {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  transition:
+    color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out);
+}
+
+.reveal:hover {
+  color: var(--gold);
+  background: rgba(232, 192, 122, 0.1);
+}
+
+.reveal:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* Remember row */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.remember input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.smallLink {
+  font-size: 0.88rem;
+  color: var(--gold);
+  padding: 8px 2px;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.smallLink:hover {
+  color: var(--peach);
+}
+
+.hint {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted-2);
+  line-height: 1.5;
+}

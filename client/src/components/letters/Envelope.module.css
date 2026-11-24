@@ -1,0 +1,261 @@
+/* ════════════════════════════════════════════════════════════
+   Envelope — warm kraft paper against the midnight sky.
+   Layer order (bottom → top): back → paper → sides → pocket →
+   flap → wax seal. When the letter slides out it jumps above
+   everything, because it is leaving the pocket.
+   ════════════════════════════════════════════════════════════ */
+
+.envelope {
+  --ew: 420px;
+  position: relative;
+  width: min(var(--ew), 84vw);
+  aspect-ratio: 25 / 16;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.52));
+  user-select: none;
+}
+
+/* ── Body ─────────────────────────────────────────────────── */
+.back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 10px;
+  background: linear-gradient(170deg, #d9ccae 0%, #cabd9c 100%);
+  box-shadow: inset 0 0 0 1px rgba(87, 70, 40, 0.16);
+}
+
+/* Side flaps — the classic V seams */
+.sideLeft,
+.sideRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 54%;
+  z-index: 3;
+  background: linear-gradient(180deg, #e2d6ba, #d2c5a5);
+}
+.sideLeft {
+  left: 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.sideRight {
+  right: 0;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+/* Front pocket — the bottom V the letter tucks into */
+.pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+  background: linear-gradient(180deg, #e8ddc3 0%, #d8cbae 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ── The letter inside ────────────────────────────────────── */
+.paper {
+  position: absolute;
+  left: 6.5%;
+  right: 6.5%;
+  top: 3%;
+  bottom: 4%;
+  z-index: 2;
+  overflow: hidden;
+  padding: 6.5% 8%;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 26px,
+      rgba(110, 96, 70, 0.08) 26px 27px
+    ),
+    linear-gradient(180deg, #f9f4e8, #f2ebdb);
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.85s var(--ease-out), opacity 0.5s linear;
+}
+
+[data-paper='out'] .paper {
+  z-index: 7;
+  transform: translateY(-74%) rotate(-1.6deg);
+}
+
+/* Decorative content when no real letter is provided */
+.blankPaper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.blankTitle,
+.blankLine,
+.blankLineShort {
+  display: block;
+  height: 9px;
+  border-radius: 4px;
+  background: rgba(96, 82, 56, 0.28);
+}
+.blankTitle {
+  width: 52%;
+  height: 13px;
+  background: rgba(96, 82, 56, 0.44);
+}
+.blankLine {
+  width: 92%;
+}
+.blankLineShort {
+  width: 61%;
+}
+
+/* ── Top flap (3D flip) ───────────────────────────────────── */
+.flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  z-index: 5;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.78s var(--ease-out), background 0.78s linear;
+  background: linear-gradient(180deg, #ece2ca 0%, #daceb1 100%);
+}
+
+[data-flap='closed'] .flap {
+  transform: rotateX(0deg);
+}
+
+[data-flap='open'] .flap {
+  transform: rotateX(-168deg);
+  background: linear-gradient(0deg, #e5dabd 0%, #d3c6a7 100%);
+}
+
+/* ── Wax seal ─────────────────────────────────────────────── */
+.sealBadge {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: calc(var(--ew) * 0.165);
+  aspect-ratio: 1;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sealHalf {
+  position: absolute;
+  inset: 0;
+  border-radius: 47% 53% 52% 48% / 53% 47% 53% 47%;
+  background: radial-gradient(
+    circle at 34% 27%,
+    #f8e3b6 0%,
+    #e2bc7b 34%,
+    #b3823a 72%,
+    #7e5722 100%
+  );
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 6px rgba(94, 62, 17, 0.5);
+}
+.sealHalfL {
+  clip-path: inset(0 49.5% 0 0);
+}
+.sealHalfR {
+  clip-path: inset(0 0 0 49.5%);
+}
+
+.sealMark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #66430f;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.35));
+}
+
+[data-seal='intact'] .sealBadge {
+  opacity: 1;
+  animation: sealDrop 0.75s var(--ease-spring) both;
+}
+
+[data-seal='broken'] .sealBadge {
+  opacity: 1;
+}
+[data-seal='broken'] .sealHalfL {
+  animation: shardLeft 0.9s var(--ease-out) forwards;
+}
+[data-seal='broken'] .sealHalfR {
+  animation: shardRight 0.9s var(--ease-out) forwards;
+}
+[data-seal='broken'] .sealMark {
+  animation: markFade 0.35s ease-out forwards;
+}
+
+@keyframes sealDrop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -230%) scale(0.6) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes shardLeft {
+  to {
+    transform: translate(-42%, 34%) rotate(-30deg);
+    opacity: 0;
+  }
+}
+@keyframes shardRight {
+  to {
+    transform: translate(44%, 40%) rotate(32deg);
+    opacity: 0;
+  }
+}
+@keyframes markFade {
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* Idle breath, applied by the owning sequence */
+@keyframes envelopeBreathe {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0.4deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-0.4deg);
+  }
+}
+.envelope[data-breathe='true'] {
+  animation: envelopeBreathe 5.2s ease-in-out infinite;
+}
+
+/* Reduced motion: states still change, they simply don't travel */
+@media (prefers-reduced-motion: reduce) {
+  .flap,
+  .paper {
+    transition-duration: 1ms;
+  }
+  [data-seal='intact'] .sealBadge,
+  [data-seal='broken'] .sealHalfL,
+  [data-seal='broken'] .sealHalfR,
+  [data-seal='broken'] .sealMark,
+  .envelope[data-breathe='true'] {
+    animation-duration: 1ms;
+  }
+  [data-seal='broken'] .sealHalfL,
+  [data-seal='broken'] .sealHalfR {
+    opacity: 0;
+  }
+}

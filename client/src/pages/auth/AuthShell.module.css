@@ -1,0 +1,212 @@
+/* ── The split ritual ─────────────────────────────────────── */
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  min-height: calc(100dvh - var(--nav-h));
+}
+
+/* ── Left: the night sky ──────────────────────────────────── */
+.visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(24px, 4vw, 44px);
+  border-right: 1px solid var(--line-quiet);
+  background:
+    radial-gradient(680px 460px at 22% 14%, rgba(58, 66, 130, 0.3), transparent 64%),
+    radial-gradient(560px 420px at 80% 92%, rgba(120, 78, 66, 0.18), transparent 62%),
+    linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-void) 100%);
+}
+
+.stars {
+  z-index: 0;
+}
+
+.brandLink {
+  position: relative;
+  z-index: 1;
+  font-size: 1.05rem;
+}
+
+/* ── Floating envelope with wax seal ──────────────────────── */
+.envelopeWrap {
+  position: relative;
+  z-index: 1;
+  width: clamp(190px, 23vw, 265px);
+  margin: 10px auto 14px;
+  animation: ds-float 7.5s ease-in-out infinite;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5));
+}
+
+.envelope {
+  width: 100%;
+  height: auto;
+}
+
+.sealPulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ds-pulse-ring 3.6s ease-out infinite;
+}
+
+.sparkleA,
+.sparkleB {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(232, 192, 122, 0.8);
+  animation: ds-twinkle 3.4s ease-in-out infinite;
+}
+
+.sparkleA {
+  width: 6px;
+  height: 6px;
+  top: 6%;
+  right: 4%;
+}
+
+.sparkleB {
+  width: 4px;
+  height: 4px;
+  bottom: 12%;
+  left: 0;
+  animation-delay: 1.6s;
+}
+
+/* ── Rotating emotional line ──────────────────────────────── */
+.quote {
+  position: relative;
+  z-index: 1;
+  max-width: 430px;
+}
+
+.quoteLine {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+  line-height: 1.35;
+  color: var(--ink);
+  min-height: 2.7em;
+}
+
+.quoteSub {
+  margin-top: 14px;
+  font-size: 0.83rem;
+  letter-spacing: 0.03em;
+  color: var(--muted-2);
+  line-height: 1.6;
+  max-width: 340px;
+}
+
+/* ── Right: the card ──────────────────────────────────────── */
+.side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(30px, 5vw, 60px) clamp(20px, 4vw, 44px);
+}
+
+.card {
+  width: min(100%, 440px);
+  background: linear-gradient(180deg, rgba(20, 28, 58, 0.66), rgba(13, 19, 38, 0.74));
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(26px, 4vw, 40px);
+}
+
+.title {
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.body {
+  margin-top: 26px;
+}
+
+.footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-quiet);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.footer a {
+  color: var(--gold);
+  font-weight: 500;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.footer a:hover {
+  color: var(--peach);
+}
+
+/* ── Mobile: compact visual band ──────────────────────────── */
+@media (max-width: 920px) {
+  .shell {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .visual {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 14px 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--line-quiet);
+  }
+
+  .brandLink {
+    display: none;
+  }
+
+  .envelopeWrap {
+    width: 58px;
+    margin: 0;
+    flex: none;
+    animation-duration: 9s;
+  }
+
+  .quote {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quoteLine {
+    font-size: 1rem;
+    font-style: normal;
+    min-height: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .quoteSub {
+    display: none;
+  }
+
+  .side {
+    padding: 26px 18px 46px;
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+}

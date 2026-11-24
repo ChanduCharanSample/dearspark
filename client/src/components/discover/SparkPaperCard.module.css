@@ -1,0 +1,138 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--paper-edge);
+  background: linear-gradient(168deg, var(--paper) 0%, var(--paper-2) 64%, var(--paper-3) 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  color: var(--paper-ink);
+  overflow: hidden;
+  transition:
+    transform var(--t-med) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-paper), var(--shadow-glow);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(207, 164, 92, 0.5);
+  background: rgba(232, 192, 122, 0.26);
+  color: var(--paper-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.time {
+  font-size: 0.78rem;
+  color: var(--paper-muted);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--paper-ink);
+}
+
+.excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: rgba(43, 38, 32, 0.86);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--paper-muted);
+}
+
+.author svg {
+  color: var(--gold-deep);
+}
+
+.foot {
+  padding-top: 14px;
+  border-top: 1px solid rgba(43, 38, 32, 0.12);
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 17px;
+  border-radius: var(--r-pill);
+  background: rgba(43, 38, 32, 0.92);
+  color: var(--paper);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
+}
+
+.read:hover {
+  background: #3a342b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(43, 38, 32, 0.32);
+}
+
+.read:active {
+  transform: translateY(0);
+}
+
+.read svg {
+  color: var(--gold);
+}

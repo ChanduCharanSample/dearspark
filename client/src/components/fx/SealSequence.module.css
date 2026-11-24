@@ -1,0 +1,345 @@
+/* ════════════════════════════════════════════════════════════
+   SealSequence — the cinematic sealing ceremony.
+   Overlay → scene (paper + envelope) → caption → promise.
+   ════════════════════════════════════════════════════════════ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: radial-gradient(120% 90% at 50% 8%, #0d1330 0%, #070b18 55%, #05070f 100%);
+  outline: none;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side at 50% 45%, transparent 55%, rgba(3, 5, 12, 0.75) 100%);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: var(--sp-7) var(--sp-4) var(--sp-6);
+}
+
+/* ── Scene ─────────────────────────────────────────────────── */
+.scene {
+  position: relative;
+  width: min(640px, 94vw);
+  height: clamp(400px, 56vh, 540px);
+}
+
+.sceneInner {
+  position: absolute;
+  inset: 0;
+}
+
+.envPos {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+}
+
+.envMotion {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Golden trail while the envelope flies through the stars */
+.envMotion[data-flying='true']::after {
+  content: '';
+  position: absolute;
+  inset: -34%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(232, 192, 122, 0.4), transparent 72%);
+  filter: blur(16px);
+  animation: trailPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes trailPulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Spark burst on flight */
+.sparks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.sparks span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff2d3 0%, #e8c07a 55%, rgba(232, 192, 122, 0) 100%);
+  animation: sparkFly 1.5s var(--ease-out) forwards;
+}
+
+@keyframes sparkFly {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.15);
+    opacity: 0;
+  }
+}
+
+/* ── The rising letter ─────────────────────────────────────── */
+.paperPos {
+  position: absolute;
+  left: 50%;
+  top: 2%;
+  transform: translateX(-50%);
+  width: min(400px, 78vw);
+}
+
+.paper {
+  position: relative;
+  padding: 26px 30px 30px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #faf5ea 0%, #f1ead9 100%);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.paperEyebrow {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+  margin-bottom: 10px;
+}
+
+.paperTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--paper-ink);
+  overflow-wrap: anywhere;
+}
+
+.paperExcerpt {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--paper-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.paperFold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 102, 70, 0.25), transparent);
+}
+
+/* ── Caption ───────────────────────────────────────────────── */
+.caption {
+  min-height: 28px;
+  text-align: center;
+}
+.caption p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* ── The promise (rest stage) ─────────────────────────────── */
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: center;
+  max-width: 560px;
+  padding: var(--sp-6) var(--sp-6) var(--sp-5);
+  border-radius: var(--r-xl);
+  background: rgba(16, 23, 49, 0.72);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-glow);
+}
+
+.finalMark {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  color: #6b4c14;
+  background: radial-gradient(circle at 34% 28%, #f8e3b6 0%, #e2bc7b 40%, #b3823a 78%, #7e5722 100%);
+  box-shadow:
+    0 10px 26px rgba(232, 192, 122, 0.3),
+    inset 0 2px 3px rgba(255, 255, 255, 0.5);
+}
+
+.finalTitle {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--ink);
+}
+
+.finalSub {
+  margin: 0;
+  font-size: 1rem;
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+}
+.finalSub strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.finalNote {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.finalActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+/* ── Error stage ──────────────────────────────────────────── */
+.errorPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: center;
+  max-width: 480px;
+  padding: var(--sp-6);
+  border-radius: var(--r-xl);
+  background: rgba(16, 23, 49, 0.8);
+  border: 1px solid rgba(230, 151, 154, 0.35);
+}
+
+.errorMark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--rose);
+  background: rgba(230, 151, 154, 0.12);
+}
+
+.errorTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.errorMessage {
+  margin: 0;
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+}
+
+/* ── Skip ─────────────────────────────────────────────────── */
+.skip {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  z-index: 2;
+  padding: 8px 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-quiet);
+  background: rgba(11, 16, 36, 0.6);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+.skip:hover {
+  color: var(--gold);
+  border-color: var(--line-strong);
+}
+.skip:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .scene {
+    height: clamp(340px, 52vh, 440px);
+  }
+  .final {
+    padding: var(--sp-5) var(--sp-4);
+  }
+  .skip {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envMotion[data-flying='true']::after,
+  .sparks span {
+    animation: none;
+  }
+}

@@ -1,0 +1,523 @@
+/* ══════════════════════════════════════════════════════════════
+   Dashboard — the desk where every Spark is kept
+   ══════════════════════════════════════════════════════════════ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Greeting ───────────────────────────────────────────── */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* A low warm horizon behind the greeting — the desk lamp of the page. */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -90px;
+  left: -8%;
+  z-index: -1;
+  width: min(620px, 92%);
+  height: 260px;
+  background: radial-gradient(closest-side, rgba(232, 192, 122, 0.13), rgba(143, 182, 232, 0.05) 55%, transparent 78%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 8px;
+  color: var(--gold);
+  background: rgba(232, 192, 122, 0.08);
+  border: 1px solid rgba(232, 192, 122, 0.18);
+}
+
+.heroText {
+  min-width: 0;
+}
+
+.greeting {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 8px;
+  line-height: var(--lh-tight);
+}
+
+.heroSub {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 54ch;
+}
+
+/* ── Verification reminder — warm, never alarming ───────── */
+.verify {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(232, 192, 122, 0.24);
+  background:
+    radial-gradient(420px 120px at 4% 0%, rgba(243, 178, 138, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(232, 192, 122, 0.08), rgba(16, 23, 49, 0.5));
+}
+
+.verifyIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #1c1608;
+  background: var(--accent);
+  box-shadow: 0 8px 20px rgba(232, 192, 122, 0.28);
+}
+
+.verifyBody {
+  flex: 1;
+  min-width: 220px;
+}
+
+.verifyTitle {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.verifyText {
+  margin-top: 4px;
+  font-size: 0.89rem;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+/* ── Loading ────────────────────────────────────────────── */
+.skeletonRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+/* ── Next arrival spotlight ─────────────────────────────── */
+.arrival {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--line);
+}
+
+.arrival::before {
+  content: '';
+  position: absolute;
+  inset: -60% auto auto 50%;
+  width: 520px;
+  height: 260px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(232, 192, 122, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.arrival > * {
+  position: relative;
+}
+
+.arrivalHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.arrivalTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  color: var(--ink);
+  margin-top: 6px;
+}
+
+.arrivalCountdown {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: rgba(232, 192, 122, 0.05);
+  border: 1px solid rgba(232, 192, 122, 0.16);
+}
+
+.arrivalDate {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--gold);
+  letter-spacing: 0.01em;
+}
+
+.arrivalEmpty {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.arrivalEmpty > svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.arrivalEmpty > div {
+  flex: 1;
+  min-width: 240px;
+}
+
+.arrivalEmptyText {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.7;
+  max-width: 56ch;
+}
+
+/* ── Inbox teaser ───────────────────────────────────────── */
+.inboxPanel {
+  border-color: var(--line-quiet);
+}
+
+.panelHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  color: var(--ink);
+  margin-top: 5px;
+}
+
+.seeAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  transition: gap var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+}
+
+.seeAll:hover {
+  gap: 10px;
+  opacity: 0.88;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 2px;
+  border-top: 1px solid var(--line-quiet);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line-quiet);
+}
+
+.rowDot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--muted-2);
+}
+
+.rowDotNew {
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(232, 192, 122, 0.7);
+}
+
+.rowDotNew::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(232, 192, 122, 0.6);
+  animation: ds-pulse-ring 2.4s var(--ease-out) infinite;
+}
+
+.rowBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.rowCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 15px;
+  flex-shrink: 0;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: rgba(232, 192, 122, 0.06);
+  color: var(--gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.rowCta:hover {
+  background: rgba(232, 192, 122, 0.14);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* ── Link styled as a soft button ───────────────────────── */
+.pillGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: rgba(232, 192, 122, 0.06);
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.pillGhost:hover {
+  background: rgba(232, 192, 122, 0.14);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+/* ── Memory timeline ──────────────────────────────────── */
+.timelinePanel {
+  position: relative;
+  overflow: hidden;
+}
+
+.timelinePanel::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 192, 122, 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  padding-left: 4px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 9px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(232, 192, 122, 0.4), rgba(232, 192, 122, 0.04));
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 8px 11px 0;
+  border-radius: var(--r-sm);
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.timelineItem:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.timelineDot {
+  position: relative;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  flex: none;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--status-draft);
+  border: 2px solid var(--bg-panel);
+  box-shadow: 0 0 0 1px rgba(142, 154, 184, 0.4);
+}
+
+.dotSCHEDULED {
+  background: var(--status-scheduled);
+  box-shadow: 0 0 0 1px rgba(232, 192, 122, 0.5), 0 0 14px rgba(232, 192, 122, 0.45);
+}
+
+.dotDELIVERED {
+  background: var(--status-delivered);
+  box-shadow: 0 0 0 1px rgba(147, 196, 168, 0.5);
+}
+
+.dotOPENED {
+  background: var(--status-opened);
+  box-shadow: 0 0 0 1px rgba(143, 182, 232, 0.5);
+}
+
+.dotARCHIVED {
+  background: var(--status-archived);
+}
+
+.timelineBody {
+  min-width: 0;
+  flex: 1;
+}
+
+.timelineTitle {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.timelineTitle:hover {
+  color: var(--gold);
+}
+
+.timelineMeta {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--muted-2);
+}
+
+.timelineWhen {
+  flex: none;
+  font-size: 0.76rem;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.timelineEmpty {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    align-items: flex-start;
+  }
+
+  .timelineWhen {
+    display: none;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .rowBody {
+    flex-basis: calc(100% - 40px);
+  }
+
+  .rowCta {
+    margin-left: 23px;
+  }
+
+  .arrivalEmpty {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .rowCta,
+  .pillGhost {
+    width: 100%;
+  }
+
+  .row {
+    gap: 10px;
+  }
+
+  .rowCta {
+    margin-left: 0;
+  }
+}

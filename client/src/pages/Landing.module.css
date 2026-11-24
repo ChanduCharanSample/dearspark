@@ -1,0 +1,686 @@
+/* ══════════════════════════════════════════════════════════════
+   Landing — the flagship page: night sky, one floating envelope,
+   four quiet steps, and an invitation.
+   ══════════════════════════════════════════════════════════════ */
+
+.page {
+  position: relative;
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: clamp(36px, 6vh, 76px) 0 clamp(96px, 12vh, 132px);
+  overflow: hidden;
+}
+
+.heroStars {
+  opacity: 0.95;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(30px, 4vw, 56px);
+  align-items: center;
+}
+
+.heroCopy {
+  max-width: 34rem;
+}
+
+.heroTitle {
+  margin-top: 16px;
+  font-size: var(--fs-display);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--gold);
+  background: var(--accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .heroTitle {
+    background: none;
+    color: var(--gold);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.heroTagline {
+  margin-top: 20px;
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.heroSupport {
+  margin-top: 12px;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  color: var(--ink-soft);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.heroFootnote {
+  margin-top: 30px;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+
+/* ── The floating envelope stage ───────────────────────── */
+.heroArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(340px, 42vw, 520px);
+}
+
+.heroArt::before {
+  content: '';
+  position: absolute;
+  inset: 8% 0 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(232, 192, 122, 0.08), transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.artFallback {
+  position: relative;
+  width: min(100%, 440px);
+  animation: ds-float 9s ease-in-out infinite;
+}
+
+.artGlow {
+  position: absolute;
+  inset: -24% -16%;
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 192, 122, 0.3),
+    rgba(243, 178, 138, 0.12) 55%,
+    transparent 78%
+  );
+  filter: blur(6px);
+}
+
+.artEnvelope {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.5));
+}
+
+/* ── Scroll cue ───────────────────────────────────────── */
+.scrollCue {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: max-content;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color var(--t-med) var(--ease-out), background-color var(--t-med) var(--ease-out);
+  animation: ds-float 5s ease-in-out infinite;
+}
+
+.scrollCue:hover {
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.scrollCueLabel {
+  display: block;
+}
+
+/* ── Generic section frame ────────────────────────────── */
+.section {
+  position: relative;
+  padding: clamp(62px, 9vw, 116px) 0;
+}
+
+.sectionHead {
+  max-width: 46rem;
+  margin-inline: auto;
+  margin-bottom: clamp(36px, 5vw, 62px);
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-top: 14px;
+  font-size: var(--fs-h2);
+  color: var(--ink);
+}
+
+.sectionLede {
+  margin-top: 14px;
+  font-size: 1.02rem;
+  color: var(--muted);
+}
+
+/* ── How it works: the timeline ───────────────────────── */
+.timeline {
+  --track-gap: 26px;
+  position: relative;
+}
+
+.timelineLine {
+  position: absolute;
+  top: 36px;
+  left: calc((100% - 3 * var(--track-gap)) / 8);
+  right: calc((100% - 3 * var(--track-gap)) / 8);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 192, 122, 0.5) 12%,
+    rgba(232, 192, 122, 0.5) 88%,
+    transparent
+  );
+  transform-origin: left center;
+}
+
+.timelineTrack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--track-gap);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.stageHead {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+}
+
+.stageIcon {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--gold);
+  background: linear-gradient(180deg, rgba(24, 33, 70, 0.96), rgba(11, 16, 36, 0.96));
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.stageRing {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 192, 122, 0.4);
+  box-shadow: 0 0 0 5px rgba(232, 192, 122, 0.05);
+}
+
+.stageNum {
+  position: absolute;
+  top: -6px;
+  right: -16px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #1c1608;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 16px rgba(232, 192, 122, 0.35);
+}
+
+.stageTitle {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.stageCopy {
+  max-width: 30ch;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ── Why DearSpark: asymmetric grid ───────────────────── */
+.reasonsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.reasonWrap {
+  height: 100%;
+}
+
+.reason {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  padding: clamp(20px, 2.4vw, 30px);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-quiet);
+  background: linear-gradient(180deg, rgba(20, 28, 58, 0.58), rgba(12, 17, 38, 0.52));
+  transition:
+    border-color var(--t-med) var(--ease-out),
+    transform var(--t-med) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out);
+}
+
+.reason::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  bottom: -70px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 192, 122, 0.14), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease-out);
+  pointer-events: none;
+}
+
+.reason:hover {
+  border-color: var(--line);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.reason:hover::after {
+  opacity: 1;
+}
+
+.reasonIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  color: var(--gold);
+  background: rgba(232, 192, 122, 0.08);
+  border: 1px solid rgba(232, 192, 122, 0.24);
+  transition: background-color var(--t-med) var(--ease-out), color var(--t-med) var(--ease-out);
+}
+
+.reason:hover .reasonIcon {
+  background: rgba(232, 192, 122, 0.16);
+  color: var(--peach);
+}
+
+.reasonTitle {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  color: var(--ink);
+}
+
+.reasonCopy {
+  margin-top: 10px;
+  font-size: 0.93rem;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+/* ── Use cases ────────────────────────────────────────── */
+.useGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.useWrap {
+  display: flex;
+}
+
+.useCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-height: 108px;
+  padding: 16px 16px 32px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(217, 205, 178, 0.16);
+  background: linear-gradient(180deg, rgba(247, 241, 227, 0.07), rgba(247, 241, 227, 0.03));
+  transition:
+    transform var(--t-med) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out),
+    border-color var(--t-med) var(--ease-out),
+    background-color var(--t-med) var(--ease-out);
+}
+
+.useCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 192, 122, 0.42);
+  background: linear-gradient(180deg, rgba(247, 241, 227, 0.15), rgba(247, 241, 227, 0.06));
+  box-shadow: var(--shadow-md);
+}
+
+.useCard:active {
+  transform: translateY(-1px);
+}
+
+.useLabel {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: var(--paper);
+}
+
+.useHint {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.useArrow {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
+}
+
+.useCard:hover .useArrow,
+.useCard:focus-visible .useArrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Anonymous world ──────────────────────────────────── */
+.anonSection {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 10vw, 124px) 0;
+  border-top: 1px solid var(--line-quiet);
+  border-bottom: 1px solid var(--line-quiet);
+  background: linear-gradient(180deg, rgba(4, 6, 13, 0.72), rgba(4, 6, 13, 0.94) 48%, rgba(4, 6, 13, 0.72));
+}
+
+.anonStars {
+  opacity: 0.85;
+}
+
+.anonInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.anonTitle {
+  margin-top: 14px;
+  font-size: var(--fs-h2);
+  color: var(--ink);
+}
+
+.anonText {
+  margin-top: 16px;
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.anonActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.anonLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.anonLink:hover {
+  color: var(--gold);
+}
+
+.anonArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+}
+
+.quoteFloat {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 380px);
+  animation: ds-float 9.5s ease-in-out infinite;
+}
+
+.quoteCard {
+  padding: 28px 26px 24px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--paper-edge);
+  background: linear-gradient(165deg, #faf5ea 0%, #efe6d3 100%);
+  box-shadow: var(--shadow-paper);
+  color: var(--paper-ink);
+  transform: rotate(-2.2deg);
+}
+
+.quoteCard svg {
+  margin-bottom: 12px;
+  color: var(--gold-deep);
+}
+
+.quoteText {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.2vw, 1.45rem);
+  line-height: 1.5;
+  color: var(--paper-ink);
+}
+
+.quoteMeta {
+  margin-top: 16px;
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  color: var(--paper-muted);
+}
+
+.quoteShadow {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: 68%;
+  height: 28px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 70%);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+/* ── Closing invitation ───────────────────────────────── */
+.finalCta {
+  padding: clamp(74px, 10vw, 132px) 0 clamp(40px, 6vw, 84px);
+  text-align: center;
+}
+
+.finalTitle {
+  max-width: 20ch;
+  margin: 16px auto 0;
+  font-size: var(--fs-h1);
+  color: var(--ink);
+}
+
+.finalCopy {
+  max-width: 50ch;
+  margin: 18px auto 32px;
+  color: var(--muted);
+}
+
+/* ══════════════════════════════════════════════════════
+   Responsive
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 1040px) {
+  .anonInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anonArt {
+    justify-items: start;
+    min-height: 220px;
+  }
+}
+
+/* Two columns survive down to 760px so the envelope stays in the first
+   screen on small laptops and tablets in landscape. */
+@media (max-width: 760px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroCopy {
+    max-width: 40rem;
+  }
+
+  .heroArt {
+    min-height: 300px;
+    margin-top: 8px;
+  }
+
+  .artFallback {
+    width: min(100%, 400px);
+  }
+}
+
+@media (max-width: 980px) {
+  .timeline {
+    --track-gap: 22px;
+  }
+
+  .timelineLine {
+    display: none;
+  }
+
+  .timelineTrack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 22px;
+  }
+}
+
+@media (min-width: 640px) {
+  .reasonsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .useGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (min-width: 981px) {
+  .reasonsGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .reasonsGrid > * {
+    grid-column: span 6;
+  }
+
+  .reasonsGrid > *:nth-child(1) {
+    grid-column: span 7;
+  }
+
+  .reasonsGrid > *:nth-child(2) {
+    grid-column: span 5;
+  }
+
+  .reasonsGrid > *:nth-child(3) {
+    grid-column: span 5;
+  }
+
+  .reasonsGrid > *:nth-child(4) {
+    grid-column: span 7;
+  }
+}
+
+@media (min-width: 1100px) {
+  .useGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+    padding-top: 34px;
+    padding-bottom: 92px;
+  }
+
+  .heroActions {
+    gap: 12px;
+  }
+
+  .heroActions > * {
+    flex: 1 1 auto;
+  }
+
+  .timelineTrack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .stageCopy {
+    max-width: 42ch;
+  }
+
+  .scrollCue {
+    bottom: 14px;
+  }
+}

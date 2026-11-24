@@ -1,0 +1,136 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formError {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(230, 151, 154, 0.4);
+  background: rgba(230, 151, 154, 0.09);
+  color: var(--rose);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.takenHint {
+  margin-top: -8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.takenHint a {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.takenHint a:hover {
+  color: var(--peach);
+}
+
+/* Password fields with reveal toggles */
+.pwField input {
+  padding-right: 48px;
+}
+
+.pwWrap {
+  position: relative;
+}
+
+.reveal {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  transition:
+    color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out);
+}
+
+.reveal:hover {
+  color: var(--gold);
+  background: rgba(232, 192, 122, 0.1);
+}
+
+.reveal:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.terms {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted-2);
+  line-height: 1.6;
+}
+
+.terms a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 192, 122, 0.4);
+  text-underline-offset: 3px;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.terms a:hover {
+  color: var(--gold);
+}
+
+/* ── Success card ─────────────────────────────────────────── */
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.sentIcon {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  color: var(--gold);
+  background: var(--accent-soft);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-glow);
+  position: relative;
+}
+
+.sentIcon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 192, 122, 0.5);
+  animation: ds-pulse-ring 3s ease-out infinite;
+}
+
+.sentMessage {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 330px;
+}
+
+.sentHint {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 330px;
+  margin-top: -6px;
+}
+
+.sentAuto {
+  font-size: 0.78rem;
+  color: var(--muted-2);
+}

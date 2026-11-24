@@ -1,0 +1,147 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.required {
+  color: var(--gold);
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted-2);
+  line-height: 1.5;
+}
+
+.error {
+  font-size: 0.82rem;
+  color: var(--rose);
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(9, 13, 30, 0.66);
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--r-md);
+  transition:
+    border-color var(--t-med) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out),
+    background-color var(--t-med) var(--ease-out);
+}
+
+.control:focus-within {
+  border-color: rgba(232, 192, 122, 0.55);
+  box-shadow: 0 0 0 3px rgba(232, 192, 122, 0.14), 0 0 24px rgba(232, 192, 122, 0.12);
+  background: rgba(12, 17, 38, 0.9);
+}
+
+.controlError {
+  border-color: rgba(230, 151, 154, 0.55);
+}
+.controlError:focus-within {
+  box-shadow: 0 0 0 3px rgba(230, 151, 154, 0.16);
+}
+
+.icon {
+  position: absolute;
+  left: 15px;
+  color: var(--muted-2);
+  pointer-events: none;
+  transition: color var(--t-med) var(--ease-out);
+}
+
+.control:focus-within .icon {
+  color: var(--gold);
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font-size: 0.98rem;
+  padding: 13px 16px;
+  min-height: 48px;
+}
+
+.withIcon {
+  padding-left: 42px;
+}
+
+.input::placeholder {
+  color: rgba(142, 154, 184, 0.55);
+}
+
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.controlArea {
+  align-items: stretch;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 150px;
+  line-height: 1.75;
+  font-family: var(--font-display);
+  font-size: 1.03rem;
+  padding-top: 15px;
+}
+
+.controlSelect {
+  position: relative;
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 38px;
+}
+
+.select option {
+  background: var(--bg-panel);
+  color: var(--ink);
+}
+
+.caret {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.group {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Remove the spinners from number-ish inputs (datetime keeps its picker) */
+.input[type='number']::-webkit-outer-spin-button,
+.input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

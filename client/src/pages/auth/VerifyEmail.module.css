@@ -1,0 +1,168 @@
+/* ── Verifying ────────────────────────────────────────────── */
+.verifying {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 18px 0 8px;
+  color: var(--gold);
+}
+
+.verifyingText {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.verifyingSub {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+/* ── Success ──────────────────────────────────────────────── */
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: rgba(147, 196, 168, 0.08);
+  border: 1px solid rgba(147, 196, 168, 0.3);
+  position: relative;
+}
+
+.mark::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(147, 196, 168, 0.4);
+  animation: ds-pulse-ring 3.2s ease-out infinite;
+}
+
+.successCopy {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 330px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* ── Expired ──────────────────────────────────────────────── */
+.expired,
+.inbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.expiredIcon,
+.inboxIcon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--accent-soft);
+  color: var(--gold);
+}
+
+.expiredIcon {
+  color: var(--peach);
+  border-color: rgba(243, 178, 138, 0.35);
+  background: rgba(243, 178, 138, 0.09);
+}
+
+.expiredCopy,
+.inboxCopy {
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 340px;
+}
+
+.inboxCopy strong {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.inboxLogin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.86rem;
+  color: var(--muted-2);
+}
+
+.inboxLogin a {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.inboxLogin a:hover {
+  color: var(--peach);
+}
+
+/* ── Resend card ──────────────────────────────────────────── */
+.resend {
+  width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-quiet);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.resendTitle {
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.resendCopy {
+  font-size: 0.85rem;
+  color: var(--muted-2);
+  line-height: 1.55;
+}
+
+.resendForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.resendSent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--sage);
+  line-height: 1.55;
+}
+
+.resendSent svg {
+  flex: none;
+  margin-top: 3px;
+}

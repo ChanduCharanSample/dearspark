@@ -1,0 +1,217 @@
+/* ══════════════════════════════════════════════════════════════
+   Discover — "Sparks From Somewhere": the public feed of letters
+   written by people who chose not to sign their name.
+   ══════════════════════════════════════════════════════════════ */
+
+.page {
+  width: min(100% - 2.5rem, var(--maxw));
+  margin-inline: auto;
+  padding-top: clamp(34px, 5vw, 62px);
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.header {
+  position: relative;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-top: 8px;
+  text-align: center;
+}
+
+/* A quiet constellation of light behind the title — no canvas needed. */
+.headerOrb {
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  z-index: -1;
+  width: min(680px, 98vw);
+  height: 360px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(closest-side, rgba(232, 192, 122, 0.17), rgba(143, 182, 232, 0.08) 52%, transparent 76%);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.title {
+  margin-top: 14px;
+  font-size: var(--fs-h1);
+  color: var(--ink);
+}
+
+.subtitle {
+  margin-top: 14px;
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  color: var(--muted);
+}
+
+.headerRule {
+  position: relative;
+  width: min(250px, 62%);
+  height: 1px;
+  margin: 24px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(232, 192, 122, 0.5), transparent);
+}
+
+.headerRule span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--gold);
+  box-shadow: 0 0 16px rgba(232, 192, 122, 0.85);
+}
+
+.headerCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+/* ── Filters ──────────────────────────────────────────── */
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: clamp(30px, 4vw, 46px);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-quiet);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-quiet);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.pill:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--line);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.pill:active {
+  transform: translateY(0);
+}
+
+.pillOn {
+  background: rgba(232, 192, 122, 0.14);
+  border-color: rgba(232, 192, 122, 0.45);
+  color: var(--gold);
+}
+
+.pillOn:hover {
+  background: rgba(232, 192, 122, 0.18);
+  border-color: rgba(232, 192, 122, 0.55);
+  color: var(--gold);
+}
+
+.sortWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sortLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.sortSelect {
+  min-width: 172px;
+}
+
+/* ── Feed ─────────────────────────────────────────────── */
+.feed {
+  margin-top: clamp(26px, 3.4vw, 40px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.cardWrap {
+  display: flex;
+}
+
+.cardTilt {
+  display: flex;
+  flex: 1;
+  border-radius: var(--r-lg);
+}
+
+.cardTilt > article {
+  flex: 1;
+}
+
+.feedFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(30px, 4vw, 46px);
+}
+
+.count {
+  font-size: 0.84rem;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sortWrap {
+    justify-content: space-between;
+  }
+
+  .sortSelect {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .page {
+    width: min(100% - 1.75rem, var(--maxw));
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

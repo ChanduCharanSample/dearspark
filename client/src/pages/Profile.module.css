@@ -1,0 +1,401 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 880px;
+}
+
+/* ── Page header ──────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  margin-top: 8px;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 460px;
+}
+
+.identityMini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(24, 33, 70, 0.5), rgba(13, 19, 38, 0.5));
+  min-width: 0;
+}
+
+.identityMiniText {
+  min-width: 0;
+}
+
+.identityMiniName {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.identityMiniEmail {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+/* ── Sections ─────────────────────────────────────────────── */
+.sectionTitle {
+  font-size: 1.18rem;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formError {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(230, 151, 154, 0.4);
+  background: rgba(230, 151, 154, 0.09);
+  color: var(--rose);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.formNote {
+  font-size: 0.8rem;
+  color: var(--muted-2);
+  line-height: 1.5;
+  max-width: 380px;
+}
+
+/* ── Stats ────────────────────────────────────────────────── */
+.statDate {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--ink);
+  margin-top: 9px;
+  line-height: 1.15;
+}
+
+.statsError {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold);
+  font-size: 0.86rem;
+  min-height: 40px;
+  vertical-align: middle;
+}
+
+.retry:hover {
+  color: var(--peach);
+}
+
+/* ── Avatar ───────────────────────────────────────────────── */
+.avatarRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatarMeta {
+  min-width: 0;
+}
+
+.avatarName {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.avatarHint {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--muted-2);
+}
+
+/* ── Colour swatches ──────────────────────────────────────── */
+.swatches {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.swatchLegend {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 0 10px;
+}
+
+.swatchRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #241b0c;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1px var(--line-quiet);
+  transition:
+    transform var(--t-fast) var(--ease-spring),
+    box-shadow var(--t-med) var(--ease-out);
+}
+
+.swatch:hover {
+  transform: scale(1.08);
+}
+
+.swatchActive {
+  box-shadow: 0 0 0 2px var(--bg-void), 0 0 0 4px var(--gold);
+}
+
+/* ── Bio counter ──────────────────────────────────────────── */
+.counter {
+  margin-top: 6px;
+  text-align: right;
+  font-size: 0.76rem;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.counterWarn {
+  color: var(--peach);
+}
+
+/* ── Toggles ──────────────────────────────────────────────── */
+.toggles {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line-quiet);
+}
+
+.toggleRow:last-child {
+  border-bottom: none;
+}
+
+.toggleText {
+  min-width: 0;
+}
+
+.toggleLabel {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.toggleHint {
+  margin-top: 3px;
+  font-size: 0.82rem;
+  color: var(--muted-2);
+  line-height: 1.5;
+}
+
+/* The switch: a real checkbox, wearing a costume. */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 46px;
+  height: 44px;
+}
+
+.switchInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.switchInput:disabled {
+  cursor: not-allowed;
+}
+
+.switchTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: var(--r-pill);
+  background: rgba(148, 160, 196, 0.22);
+  border: 1px solid var(--line-quiet);
+  pointer-events: none;
+  transition:
+    background-color var(--t-med) var(--ease-out),
+    border-color var(--t-med) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out);
+}
+
+.switchThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  transition:
+    transform var(--t-med) var(--ease-spring),
+    background-color var(--t-med) var(--ease-out);
+}
+
+.switchInput:checked ~ .switchTrack {
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: 0 0 16px rgba(232, 192, 122, 0.3);
+}
+
+.switchInput:checked ~ .switchTrack .switchThumb {
+  transform: translateX(20px);
+  background: #241b0c;
+}
+
+.switchInput:focus-visible ~ .switchTrack {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.switchInput:disabled ~ .switchTrack {
+  opacity: 0.5;
+}
+
+/* ── Privacy notes ────────────────────────────────────────── */
+.privacyNote {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--sage);
+  line-height: 1.55;
+}
+
+.infoBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: rgba(232, 192, 122, 0.06);
+}
+
+.infoBox svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--gold);
+}
+
+.infoBox p {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* ── Sign out ─────────────────────────────────────────────── */
+.danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 24px 4px 8px;
+  border-top: 1px solid var(--line-quiet);
+}
+
+.dangerTitle {
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.dangerText {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.dangerLink {
+  color: var(--gold);
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.dangerLink:hover {
+  color: var(--peach);
+}
+
+/* ── Narrow screens ───────────────────────────────────────── */
+@media (max-width: 520px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .identityMini {
+    width: 100%;
+  }
+
+  .toggleRow {
+    gap: 12px;
+  }
+}

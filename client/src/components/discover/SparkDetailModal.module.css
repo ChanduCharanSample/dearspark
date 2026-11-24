@@ -1,0 +1,90 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(30px, 6vw, 54px) 0;
+  color: var(--gold);
+}
+
+.loadingText {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ── The letter itself, on real paper ─────────────────── */
+.sheet {
+  position: relative;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--paper-edge);
+  background: linear-gradient(168deg, var(--paper) 0%, var(--paper-2) 70%, var(--paper-3) 100%);
+  box-shadow: var(--shadow-paper);
+  overflow: hidden;
+}
+
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(43, 38, 32, 0.14);
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--paper-ink);
+}
+
+.author svg {
+  color: var(--gold-deep);
+}
+
+.date {
+  font-size: 0.8rem;
+  color: var(--paper-muted);
+}
+
+.prose {
+  color: var(--paper-ink);
+  font-size: clamp(1.02rem, 1.5vw, 1.14rem);
+}
+
+.signature {
+  margin-top: 22px;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--paper-muted);
+}
+
+/* ── Reactions live back on the night side ────────────── */
+.reactions {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-quiet);
+}
+
+.reactionsLabel {
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}

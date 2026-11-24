@@ -1,0 +1,48 @@
+.progressTrack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: 2px;
+  pointer-events: none;
+  background: rgba(232, 192, 122, 0.06);
+}
+
+.progressBar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(232, 192, 122, 0.4), var(--gold) 55%, var(--peach));
+  box-shadow: 0 0 14px rgba(232, 192, 122, 0.5);
+  will-change: transform;
+}
+
+.cursorGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 460px;
+  height: 460px;
+  margin: -230px 0 0 -230px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 192, 122, 0.09),
+    rgba(122, 112, 200, 0.05) 46%,
+    transparent 72%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out);
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 900px) {
+  .cursorGlow {
+    display: none;
+  }
+}

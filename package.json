@@ -1,0 +1,23 @@
+{
+  "name": "dearspark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DearSpark — Some words are too important for today.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w server",
+    "seed:admin": "npm run seed:admin -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}

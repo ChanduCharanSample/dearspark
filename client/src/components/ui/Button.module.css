@@ -1,0 +1,156 @@
+.button {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-border: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.94rem;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--r-pill);
+  padding: 0 22px;
+  height: 46px;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    transform var(--t-fast) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out),
+    background-color var(--t-med) var(--ease-out),
+    border-color var(--t-med) var(--ease-out),
+    filter var(--t-med) var(--ease-out);
+  will-change: transform;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.button:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.label {
+  display: inline-block;
+}
+
+.block {
+  width: 100%;
+}
+
+/* ── Sizes ─────────────────────────────────────────────── */
+.sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 0.86rem;
+  gap: 7px;
+}
+.lg {
+  height: 56px;
+  padding: 0 32px;
+  font-size: 1.02rem;
+}
+
+/* ── Primary: warm gold → peach ────────────────────────── */
+.primary {
+  background: var(--accent);
+  color: #1c1608;
+  box-shadow: 0 10px 26px rgba(232, 192, 122, 0.22);
+}
+.primary:hover:not(:disabled) {
+  box-shadow:
+    0 16px 36px rgba(232, 192, 122, 0.32),
+    0 0 0 1px rgba(255, 236, 200, 0.5) inset;
+  filter: brightness(1.05);
+}
+
+/* ── Outline: candle light on glass ────────────────────── */
+.outline {
+  --btn-border: var(--line-strong);
+  --btn-fg: var(--gold);
+  background: rgba(232, 192, 122, 0.05);
+}
+.outline:hover:not(:disabled) {
+  background: rgba(232, 192, 122, 0.12);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ── Ghost ─────────────────────────────────────────────── */
+.ghost {
+  --btn-fg: var(--ink-soft);
+}
+.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+/* ── Quiet: bare text with an underline sweep ──────────── */
+.quiet {
+  --btn-fg: var(--muted);
+  padding-inline: 8px;
+  height: auto;
+}
+.quiet:hover:not(:disabled) {
+  color: var(--gold);
+  transform: none;
+}
+
+/* ── Danger ────────────────────────────────────────────── */
+.danger {
+  --btn-border: rgba(230, 151, 154, 0.4);
+  --btn-fg: var(--rose);
+  background: rgba(230, 151, 154, 0.08);
+}
+.danger:hover:not(:disabled) {
+  background: rgba(230, 151, 154, 0.16);
+  box-shadow: 0 10px 26px rgba(230, 151, 154, 0.16);
+}
+
+/* ── Paper: for use on the ivory letter surface ────────── */
+.paper {
+  background: #2b2620;
+  color: var(--paper);
+  box-shadow: var(--shadow-md);
+}
+.paper:hover:not(:disabled) {
+  background: #3a342b;
+}
+
+/* ── Loading ───────────────────────────────────────────── */
+.loading {
+  cursor: progress;
+}
+
+.spinner {
+  animation: ds-spin 0.9s linear infinite;
+}
+
+/* ── Seal pulse: the "commit" affordance ───────────────── */
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(232, 192, 122, 0.55);
+  animation: ds-pulse-ring 2.4s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse::after {
+    animation: none;
+    opacity: 0.35;
+  }
+}

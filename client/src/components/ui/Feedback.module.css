@@ -1,0 +1,124 @@
+/* ── Spinner ───────────────────────────────────────────── */
+.spinnerWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+}
+
+.spinner {
+  animation: ds-spin 0.85s linear infinite;
+}
+
+.spinnerLabel {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* ── Skeleton ──────────────────────────────────────────── */
+.skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 160, 196, 0.08) 25%,
+    rgba(148, 160, 196, 0.18) 37%,
+    rgba(148, 160, 196, 0.08) 63%
+  );
+  background-size: 420px 100%;
+  animation: ds-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeletonCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--r-lg);
+  background: rgba(16, 23, 49, 0.5);
+}
+
+/* ── Empty / error ─────────────────────────────────────── */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: clamp(40px, 8vw, 72px) 24px;
+  border: 1px dashed rgba(232, 192, 122, 0.22);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(420px 160px at 50% 0%, rgba(232, 192, 122, 0.06), transparent 70%),
+    rgba(11, 16, 36, 0.5);
+}
+
+.emptyError {
+  border-color: rgba(230, 151, 154, 0.3);
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  color: var(--gold);
+  background: rgba(232, 192, 122, 0.09);
+  border: 1px solid rgba(232, 192, 122, 0.28);
+  box-shadow: var(--shadow-glow);
+}
+
+.emptyIconError {
+  color: var(--rose);
+  background: rgba(230, 151, 154, 0.09);
+  border-color: rgba(230, 151, 154, 0.3);
+}
+
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.emptyMessage {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ── Loading veil ──────────────────────────────────────── */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: rgba(5, 7, 15, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+.veilMark {
+  color: var(--gold);
+  animation: ds-float 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(232, 192, 122, 0.55));
+}
+
+.veilLabel {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}

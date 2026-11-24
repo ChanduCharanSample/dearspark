@@ -1,0 +1,121 @@
+/* ══════════════════════════════════════════════════════════════
+   My Sparks — every word the author has sealed
+   ══════════════════════════════════════════════════════════════ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.headerText {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: var(--lh-tight);
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 62ch;
+}
+
+/* ── Controls ───────────────────────────────────────────── */
+.controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-quiet);
+  background: linear-gradient(180deg, rgba(20, 28, 58, 0.5), rgba(13, 19, 38, 0.45));
+}
+
+.searchField {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.categoryField {
+  flex: 0 1 220px;
+  min-width: 170px;
+}
+
+.clear {
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+/* ── Results ────────────────────────────────────────────── */
+.results {
+  min-height: 240px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-quiet);
+}
+
+.moreMeta {
+  font-size: 0.82rem;
+  color: var(--muted-2);
+  letter-spacing: 0.04em;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .searchField,
+  .categoryField {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .clear {
+    margin-bottom: 0;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,392 @@
+/* ════════════════════════════════════════════════════════════
+   OpenSpark — arrival, seal, letter.
+   The stage holds two lives: the envelope scene, then the words.
+   ════════════════════════════════════════════════════════════ */
+
+.open {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(115% 85% at 50% 0%, #0d1330 0%, #070b18 58%, var(--bg-void) 100%);
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Softens once the words are out — the sky exhales. */
+.soften {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease 0.4s;
+  background:
+    radial-gradient(closest-side at 50% 42%, rgba(232, 192, 122, 0.1), transparent 70%),
+    radial-gradient(closest-side at 50% 90%, rgba(143, 182, 232, 0.08), transparent 70%);
+  pointer-events: none;
+}
+.soften[data-on='true'] {
+  opacity: 1;
+}
+
+/* ── Bar ───────────────────────────────────────────────────── */
+.bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(16px, 4vw, 36px);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--t-fast) ease;
+}
+.backLink:hover {
+  color: var(--gold);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+.brand em {
+  font-style: normal;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Stage ─────────────────────────────────────────────────── */
+.stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-5) clamp(16px, 4vw, 36px) var(--sp-8);
+}
+
+/* ── Envelope scene ────────────────────────────────────────── */
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6);
+  width: 100%;
+  max-width: 720px;
+}
+
+.envHolder {
+  display: grid;
+  place-items: center;
+  min-height: clamp(240px, 38vh, 340px);
+}
+
+.sceneCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 150px;
+  text-align: center;
+}
+
+.waiting {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+}
+
+.sealedBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.arrived {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--ink);
+}
+
+.arrivedHint {
+  margin: -4px 0 var(--sp-2);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ── Error ─────────────────────────────────────────────────── */
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 520px;
+  padding: var(--sp-6);
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--r-xl);
+  background: rgba(16, 23, 49, 0.75);
+  text-align: center;
+}
+
+.errorMark {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  color: var(--sky);
+  background: rgba(143, 182, 232, 0.12);
+}
+
+.errorTitle {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.errorBody {
+  margin: 0;
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+/* ── The letter ────────────────────────────────────────────── */
+.letter {
+  width: 100%;
+  max-width: 700px;
+  padding: clamp(26px, 5vw, 48px) clamp(22px, 5vw, 52px) clamp(22px, 4vw, 34px);
+  border-radius: var(--r-lg);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 33px, rgba(110, 96, 70, 0.06) 33px 34px),
+    linear-gradient(180deg, #fbf6ec 0%, #f2ebdb 100%);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--paper-ink);
+}
+
+.letterHead {
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(110, 96, 70, 0.25);
+}
+
+.letterEyebrow {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+
+.letterTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--paper-ink);
+  overflow-wrap: anywhere;
+}
+
+.letterBody {
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--paper-ink);
+}
+.letterBody p {
+  margin: 0 0 0.85em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.blank {
+  display: block;
+  height: 1.2em;
+}
+
+.letterFoot {
+  margin-top: 10px;
+}
+
+.signature {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  color: var(--paper-ink);
+  text-align: right;
+}
+
+.letterMeta {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+
+/* ── Reactions ─────────────────────────────────────────────── */
+.reactions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(110, 96, 70, 0.25);
+}
+
+.reactionLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+
+.reactionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.reaction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid rgba(110, 96, 70, 0.3);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--paper-ink);
+  cursor: pointer;
+  transition: all var(--t-fast) ease;
+}
+.reaction:hover {
+  border-color: var(--gold-deep);
+  background: #fff;
+  transform: translateY(-1px);
+}
+.reaction:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+.reaction strong {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper-muted);
+}
+
+.reactionOn {
+  border-color: var(--gold-deep);
+  background: rgba(232, 192, 122, 0.3);
+  box-shadow: 0 2px 8px rgba(207, 164, 92, 0.35);
+}
+.reactionOn strong {
+  color: #6b4c14;
+}
+
+/* ── Actions ───────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(110, 96, 70, 0.35);
+}
+
+.actionLink {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #7a5a1d;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(122, 90, 29, 0.4);
+  transition: color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+.actionLink:hover {
+  color: #4d3710;
+  border-color: #4d3710;
+}
+
+.actionLinkQuiet {
+  font-size: 0.86rem;
+  color: var(--paper-muted);
+  text-decoration: none;
+}
+.actionLinkQuiet:hover {
+  color: var(--paper-ink);
+}
+
+.openedNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  color: var(--paper-muted);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .envHolder {
+    min-height: 230px;
+  }
+  .openedNote {
+    margin-left: 0;
+  }
+  .letterBody {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soften {
+    transition-duration: 1ms;
+  }
+  .reaction:hover {
+    transform: none;
+  }
+}
