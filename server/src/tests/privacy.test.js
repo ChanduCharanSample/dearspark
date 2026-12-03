@@ -97,6 +97,46 @@ test('private Sparks never appear in discover, even for their author', async () 
   assert.equal(feed.body.data.length, 0);
 });
 
+test('a scheduled Public Spark stays out of the discover feed until it publishes', async () => {
+  const author = await makeUser(ctx, { email: 'sched-author@example.com' });
+
+  const created = await request(app)
+    .post('/api/letters')
+    .set('Authorization', authHeader(author.token))
+    .send({
+      title: 'A letter for next year',
+      content: 'If you ever doubt yourself, remember this letter was written with love.',
+      category: 'FUTURE_ME',
+      recipientType: 'PUBLIC',
+      isAnonymous: true,
+    });
+  assert.equal(created.status, 201);
+  const id = created.body.data.id;
+
+  const sealed = await request(app)
+    .post(`/api/letters/${id}/seal`)
+    .set('Authorization', authHeader(author.token))
+    .send({ deliveryType: 'SCHEDULED', scheduledFor: new Date(Date.now() + 60 * 60 * 1000).toISOString() });
+  assert.equal(sealed.status, 200);
+  assert.equal(sealed.body.data.status, 'SCHEDULED');
+
+  const before = await request(app).get('/api/discover');
+  assert.equal(before.status, 200);
+  assert.equal(before.body.data.some((l) => l.id === id), false, 'a scheduled Spark must not be discoverable yet');
+
+  const detail = await request(app).get(`/api/discover/${id}`);
+  assert.equal(detail.status, 404, 'a scheduled Spark must not be addressable before publication');
+
+  await Letter.updateOne({ _id: id }, { $set: { scheduledFor: new Date(Date.now() - 1000) } });
+  const { processDueLetters } = await import('../services/deliveryService.js');
+  assert.equal(await processDueLetters(), 1);
+
+  const after = await request(app).get('/api/discover');
+  const entry = after.body.data.find((l) => l.id === id);
+  assert.ok(entry, 'the Spark must appear in Discover once its time passes');
+  assert.equal(entry.authorLabel, 'Anonymous');
+});
+
 test('reactions are one-per-person, toggleable and never leak who reacted', async () => {
   const author = await makeUser(ctx, { email: 'react-author@example.com' });
   const reader = await makeUser(ctx, { email: 'reader@example.com' });

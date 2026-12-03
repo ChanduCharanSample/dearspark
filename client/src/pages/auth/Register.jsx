@@ -55,6 +55,9 @@ export default function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [privacyRead, setPrivacyRead] = useState(false);
+  const [termsRead, setTermsRead] = useState(false);
   const [revealNew, setRevealNew] = useState(false);
   const [revealConfirm, setRevealConfirm] = useState(false);
   const [errors, setErrors] = useState({});
@@ -83,6 +86,7 @@ export default function Register() {
       password: validatePassword(password),
       confirmPassword:
         password === confirm ? null : 'Both passwords need to match — almost there.',
+      terms: acceptedTerms ? null : 'Please read and accept the Terms and Privacy Policy to continue.',
     };
     const invalid = Object.fromEntries(Object.entries(next).filter(([, v]) => v));
     if (Object.keys(invalid).length > 0) {
@@ -255,14 +259,49 @@ export default function Register() {
             )}
           </Field>
 
-          <Button type="submit" variant="primary" size="lg" block loading={loading} icon={Sparkles}>
+          <div className={styles.consent}>
+            <input
+              id="accept-terms"
+              type="checkbox"
+              name="accept-terms"
+              checked={acceptedTerms}
+              disabled={!privacyRead || !termsRead || loading}
+              onChange={(e) => { setAcceptedTerms(e.target.checked); }}
+              aria-describedby={!privacyRead || !termsRead ? 'consent-hint' : undefined}
+              required
+            />
+            <label htmlFor="accept-terms">
+              I have read and agree to the{' '}
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setPrivacyRead(true)}
+              >
+                Privacy Policy
+              </a>{' '}
+              and{' '}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setTermsRead(true)}
+              >
+                Terms
+              </a>
+              .
+            </label>
+          </div>
+          {!privacyRead || !termsRead ? (
+            <p id="consent-hint" className={styles.consentHint}>
+              Open the Privacy Policy and Terms to read them first — then you can accept.
+            </p>
+          ) : null}
+          {errors.terms ? <p className={styles.formError} role="alert">{errors.terms}</p> : null}
+
+          <Button type="submit" variant="primary" size="lg" block loading={loading} icon={Sparkles} disabled={!acceptedTerms}>
             Create my account
           </Button>
-
-          <p className={styles.terms}>
-            By creating an account you agree to our <Link to="/terms">Terms</Link> and{' '}
-            <Link to="/privacy">Privacy Policy</Link>. Your words belong to you — always.
-          </p>
         </form>
       )}
     </AuthShell>

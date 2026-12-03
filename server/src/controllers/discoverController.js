@@ -4,7 +4,7 @@ import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { validate } from '../middleware/validate.js';
 import { publicView } from '../utils/letterViews.js';
-import { CATEGORY_LABELS, CATEGORIES, PAGE_SIZE, REACTION_TYPES } from '../utils/constants.js';
+import { CATEGORY_LABELS, CATEGORIES, LETTER_STATUS, PAGE_SIZE, REACTION_TYPES } from '../utils/constants.js';
 
 /**
  * GET /api/discover — "Sparks From Somewhere".
@@ -92,6 +92,9 @@ export const discoverDetail = [
       _id: req.params.id,
       isPublic: true,
       'moderation.status': 'VISIBLE',
+      // A scheduled Public Spark must never be addressable before it publishes.
+      status: { $in: [LETTER_STATUS.DELIVERED, LETTER_STATUS.OPENED, LETTER_STATUS.ARCHIVED] },
+      deliveredAt: { $ne: null },
     });
 
     if (!letter) throw ApiError.notFound('That Spark has drifted away.', 'NOT_FOUND');

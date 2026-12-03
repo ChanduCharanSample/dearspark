@@ -3,7 +3,7 @@ import { Letter, Reaction, Report, Settings, User } from '../models/index.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { cleanLine, cleanText, normaliseEmail } from '../utils/sanitize.js';
-import { hashToken, verifyToken } from '../utils/tokens.js';
+import { generateToken, hashToken, verifyToken } from '../utils/tokens.js';
 import { validate } from '../middleware/validate.js';
 import { deliverLetter, deliverSideEffects, notifySenderOfOpen, resolveRecipientUser } from '../services/deliveryService.js';
 import { notify } from '../services/sessionService.js';
@@ -13,6 +13,7 @@ import { ownerView, recipientView, ownerCard, recipientCard, reactionSummary } f
 import {
   CATEGORIES,
   CATEGORY_LABELS,
+  DELIVERY_MODES,
   DELIVERY_TYPES,
   LETTER_STATUS,
   NOTIFICATION_TYPES,
@@ -21,6 +22,7 @@ import {
   RECIPIENT_TYPES,
   REPORT_REASONS,
 } from '../utils/constants.js';
+import { env } from '../config/env.js';
 
 /** Human readable arrival label, e.g. "12 March 2027 at 09:00". */
 export function arrivalLabel(date) {
@@ -91,6 +93,9 @@ export const listLetters = [
     } else {
       // Inbox: anything addressed to me that has actually arrived.
       filter.$or = [{ recipient: req.user._id }, { recipientEmail: req.user.email }];
+      // Dual delivery: PRIVATE_LINK-only Sparks are not inbox items. `$nin`
+      // keeps pre-existing letters (no deliveryMode field) visible.
+      filter.deliveryMode = { $nin: ['PRIVATE_LINK'] };
       filter.status = { $in: [LETTER_STATUS.DELIVERED, LETTER_STATUS.OPENED] };
       filter.deliveredAt = { $ne: null };
       if (req.query.unread === 'true') filter.status = LETTER_STATUS.DELIVERED;
@@ -190,13 +195,18 @@ export const createLetter = [
   body('content').optional({ nullable: true }).isLength({ max: 20_000 }),
   body('category').optional().isIn(CATEGORIES),
   body('recipientType').optional().isIn(Object.values(RECIPIENT_TYPES)),
+  body('deliveryMode').optional().isIn(Object.values(DELIVERY_MODES)).withMessage('Unknown delivery mode.'),
   validate(),
   asyncHandler(async (req, res) => {
     const settings = await Settings.getPlatform();
 
     const recipientType = req.body.recipientType || RECIPIENT_TYPES.SELF;
     const isPublic = recipientType === RECIPIENT_TYPES.PUBLIC;
-    const isAnonymous = req.body.isAnonymous === undefined ? isPublic : req.body.isAnonymous === true;
+    // An Anonymous letter is anonymous *by category*; a Public one is anonymous
+    // unless the author explicitly signs it. Private destinations inherit the
+    // category's posture, so “Anonymous” never quietly becomes a signed letter.
+    const categoryIsAnonymous = req.body.category === 'ANONYMOUS';
+    const isAnonymous = req.body.isAnonymous ?? (isPublic || categoryIsAnonymous);
 
     if (isPublic && !settings.publicPublishingEnabled) {
       throw ApiError.forbidden('Public Sparks are temporarily paused by the moderators.', 'PUBLIC_DISABLED');
@@ -208,6 +218,11 @@ export const createLetter = [
       );
     }
 
+    // Recipient details exist ONLY for PERSON. Every other destination keeps
+    // the Spark for the sender (SELF / ANONYMOUS) or for the world (PUBLIC) — a
+    // stale recipient address must never travel with a re-created draft.
+    const carriesRecipient = recipientType === RECIPIENT_TYPES.PERSON;
+
     const letter = await Letter.create({
       sender: req.user._id,
       title: cleanLine(req.body.title || ''),
@@ -215,12 +230,13 @@ export const createLetter = [
       signature: cleanLine(req.body.signature || ''),
       category: req.body.category && CATEGORIES.includes(req.body.category) ? req.body.category : 'CUSTOM',
       recipientType,
-      recipientName: cleanLine(req.body.recipientName || ''),
-      recipientEmail: req.body.recipientEmail ? normaliseEmail(req.body.recipientEmail) : null,
+      recipientName: carriesRecipient ? cleanLine(req.body.recipientName || '') : '',
+      recipientEmail: carriesRecipient && req.body.recipientEmail ? normaliseEmail(req.body.recipientEmail) : null,
       isAnonymous,
       isPublic,
       status: LETTER_STATUS.DRAFT,
       deliveryType: DELIVERY_TYPES.SCHEDULED,
+      deliveryMode: Object.values(DELIVERY_MODES).includes(req.body.deliveryMode) ? req.body.deliveryMode : DELIVERY_MODES.IN_APP,
     });
 
     res.status(201).json({ success: true, data: ownerView(letter) });
@@ -253,6 +269,7 @@ export const updateLetter = [
   param('id').isMongoId().withMessage('Invalid Spark id.'),
   body('title').optional({ nullable: true }).trim().isLength({ max: 200 }),
   body('content').optional({ nullable: true }).isLength({ max: 20_000 }),
+  body('deliveryMode').optional().isIn(Object.values(DELIVERY_MODES)).withMessage('Unknown delivery mode.'),
   validate(),
   asyncHandler(async (req, res) => {
     const letter = await Letter.findById(req.params.id);
@@ -267,6 +284,14 @@ export const updateLetter = [
       );
     }
 
+    // The destination (and therefore the whole privacy posture) is decided at
+    // creation. Changing it later would silently rewrite who a Spark is for —
+    // the client retires + re-creates the draft instead, which keeps the audit
+    // trail honest.
+    if (req.body.recipientType !== undefined && req.body.recipientType !== letter.recipientType) {
+      throw ApiError.badRequest('The destination of a Spark cannot be changed after creation.', 'NOT_EDITABLE');
+    }
+
     if (req.body.title !== undefined) letter.title = cleanLine(req.body.title);
     if (req.body.content !== undefined) letter.content = cleanText(req.body.content);
     if (req.body.signature !== undefined) letter.signature = cleanLine(req.body.signature);
@@ -278,6 +303,9 @@ export const updateLetter = [
       letter.recipientEmail = req.body.recipientEmail ? normaliseEmail(req.body.recipientEmail) : null;
     }
     if (req.body.isAnonymous !== undefined) letter.isAnonymous = req.body.isAnonymous === true;
+    if (req.body.deliveryMode !== undefined && Object.values(DELIVERY_MODES).includes(req.body.deliveryMode)) {
+      letter.deliveryMode = req.body.deliveryMode;
+    }
 
     await letter.save();
     res.json({ success: true, data: ownerView(letter) });
@@ -442,6 +470,21 @@ export const sealLetter = [
     await resolveRecipientUser(letter);
     if (letter.recipient) sealFields.recipient = letter.recipient;
 
+    // ── Private shareable link ──
+    // Unpredictable CSPRNG token; only its SHA-256 digest is stored; the raw
+    // value is returned EXACTLY ONCE in this response. Unlisted, never indexed.
+    const wantsShareLink =
+      letter.deliveryMode === DELIVERY_MODES.PRIVATE_LINK || letter.deliveryMode === DELIVERY_MODES.BOTH;
+    let rawShareToken = null;
+    if (wantsShareLink) {
+      rawShareToken = generateToken();
+      sealFields.shareTokenHash = hashToken(rawShareToken);
+      sealFields.shareTokenRevoked = false;
+      sealFields.shareTokenCreatedAt = new Date();
+      sealFields.shareTokenExpiresAt = null; // no automatic expiry; revocable
+      sealFields.hasShareLink = true;
+    }
+
     const claimUpdate = { $set: sealFields };
     // Every letter that actually reaches DELIVERED counts as a delivery
     // attempt — the scheduler increments via the same field when it flips
@@ -482,8 +525,29 @@ export const sealLetter = [
         ...ownerView(sealed),
         sealed: true,
         message: 'Your words are safe now.',
+        // The ONLY time the raw share token leaves the server. Store it now.
+        deliveryMode: sealed.deliveryMode,
+        shareLink: rawShareToken ? `${env.frontendUrl}/open-spark/${rawShareToken}` : null,
       },
     });
+  }),
+];
+
+// ─────────────────────────────────────────────────────────────
+// POST /api/letters/:id/share/revoke — kill a private share link
+// ─────────────────────────────────────────────────────────────
+export const revokeShareLink = [
+  param('id').isMongoId().withMessage('Invalid Spark id.'),
+  validate(),
+  asyncHandler(async (req, res) => {
+    const letter = await Letter.findById(req.params.id).select('+shareTokenHash +shareTokenExpiresAt');
+    if (!letter) throw ApiError.notFound('That Spark does not exist.', 'NOT_FOUND');
+    assertOwner(letter, req.user);
+
+    letter.shareTokenRevoked = true;
+    letter.hasShareLink = false;
+    await letter.save({ validateBeforeSave: false });
+    res.json({ success: true, data: ownerView(letter) });
   }),
 ];
 
@@ -701,6 +765,7 @@ export default {
   deleteLetter,
   sealLetter,
   openLetter,
+  revokeShareLink,
   archiveLetter,
   reactToLetter,
   reportLetter,

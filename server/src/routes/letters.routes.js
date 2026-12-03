@@ -7,6 +7,7 @@ import {
   updateLetter,
   deleteLetter,
   sealLetter,
+  revokeShareLink,
   openLetter,
   archiveLetter,
   reactToLetter,
@@ -31,6 +32,9 @@ router.delete('/:id', requireAuth, deleteLetter);
 
 /** The signature moment — verification is enforced server side. */
 router.post('/:id/seal', requireAuth, requireVerifiedEmail, writeLimiter, sealLetter);
+
+/** Private shareable link. */
+router.post('/:id/share/revoke', requireAuth, writeLimiter, revokeShareLink);
 
 /** Opening works for the addressee (account) or the emailed one-time link. */
 router.post('/:id/open', openLetter);

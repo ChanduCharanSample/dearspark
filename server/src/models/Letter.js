@@ -61,6 +61,25 @@ const letterSchema = new Schema(
     openTokenHash: { type: String, select: false },
     openTokenExpiresAt: { type: Date, select: false },
 
+    // ── Dual delivery (orthogonal to WHEN + recipientType) ──
+    //   IN_APP       → only a registered recipient's inbox
+    //   PRIVATE_LINK → only an unlisted shareable link (no account needed)
+    //   BOTH         → in-app inbox AND private link; ONE letter, ONE delivery
+    deliveryMode: {
+      type: String,
+      enum: ['IN_APP', 'PRIVATE_LINK', 'BOTH'],
+      default: 'IN_APP',
+      index: true,
+    },
+    // Secure private link. Raw token is returned ONCE at sealing; only a
+    // SHA-256 digest is stored. Revocation keeps the digest + flags it.
+    shareTokenHash: { type: String, select: false, default: null },
+    shareTokenRevoked: { type: Boolean, default: false },
+    shareTokenCreatedAt: { type: Date, default: null },
+    shareTokenExpiresAt: { type: Date, select: false, default: null },
+    /** Whether a private link currently exists (the digest itself stays hidden). */
+    hasShareLink: { type: Boolean, default: false },
+
     // ── Engagement (public sparks) ──
     reactionCounts: {
       type: Map,
@@ -99,6 +118,8 @@ letterSchema.index({ status: 1, scheduledFor: 1 });
 letterSchema.index({ recipientEmail: 1, status: 1, deliveredAt: -1 });
 // Sent box.
 letterSchema.index({ sender: 1, status: 1, createdAt: -1 });
+// Private-link lookup + revocation. Hashed token only; never the raw value.
+letterSchema.index({ shareTokenHash: 1 }, { sparse: true });
 // Discover feed.
 letterSchema.index({ isPublic: 1, 'moderation.status': 1, deliveredAt: -1 });
 letterSchema.index({ isPublic: 1, category: 1, 'moderation.status': 1 });

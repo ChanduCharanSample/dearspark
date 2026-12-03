@@ -62,6 +62,8 @@ export const env = {
   jwtExpiresMin: Number(process.env.JWT_EXPIRES_MIN) || 15,
   refreshExpiresDays: Number(process.env.REFRESH_EXPIRES_DAYS) || 30,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  // Explicit frontend origin for generated links (e.g. /open-spark); falls back to CLIENT_URL.
+  frontendUrl: process.env.FRONTEND_URL || process.env.CLIENT_URL || 'http://localhost:5173',
   apiUrl: process.env.API_URL || `http://localhost:${Number(process.env.PORT) || 5000}`,
   smtp: {
     host: process.env.SMTP_HOST || '',

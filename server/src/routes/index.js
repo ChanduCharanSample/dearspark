@@ -5,6 +5,7 @@ import discoverRoutes from './discover.routes.js';
 import notificationRoutes from './notifications.routes.js';
 import profileRoutes from './profile.routes.js';
 import adminRoutes from './admin.routes.js';
+import openSparkRoutes from './openSpark.routes.js';
 import { apiLimiter } from '../middleware/rateLimit.js';
 import { isCaptureMode } from '../services/emailService.js';
 
@@ -30,5 +31,6 @@ router.use('/discover', discoverRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/profile', profileRoutes);
 router.use('/admin', adminRoutes);
+router.use('/open-spark', openSparkRoutes);
 
 export default router;

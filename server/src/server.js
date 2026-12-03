@@ -16,8 +16,9 @@ async function bootstrap() {
 
   const app = createApp();
 
-  const server = app.listen(env.port, () => {
-    logger.info(`✦ DearSpark API listening on http://localhost:${env.port}`, {
+  // Bind explicitly on 0.0.0.0 so container hosts (Render Free) route traffic.
+  const server = app.listen(env.port, '0.0.0.0', () => {
+    logger.info(`🚀 DearSpark API listening on http://0.0.0.0:${env.port}`, {
       env: env.nodeEnv,
       client: env.clientUrl,
     });

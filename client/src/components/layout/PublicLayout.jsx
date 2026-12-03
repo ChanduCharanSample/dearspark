@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Sparkles, X, PenLine, Compass, LogIn } from 'lucide-react';
+import { Menu, Sparkles, X, PenLine, Compass, LogIn, Instagram, Youtube, Linkedin } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { Button } from '../ui/Button.jsx';
 import { CursorGlow, ScrollProgress } from '../motion/Ambient.jsx';
@@ -177,6 +177,17 @@ export function Footer() {
           <p className="site-footer__tagline">
             Some words are too important for today. Write it today — choose when it should be heard.
           </p>
+          <div className="site-footer__social" aria-label="Social media">
+            <a href="https://www.instagram.com/sparkhub.2/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <Instagram size={17} aria-hidden="true" />
+            </a>
+            <a href="https://www.youtube.com/@sparkhub_official5" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <Youtube size={17} aria-hidden="true" />
+            </a>
+            <a href="https://www.linkedin.com/company/sparkhub-5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <Linkedin size={17} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div>
@@ -201,7 +212,7 @@ export function Footer() {
       </div>
 
       <div className="site-footer__bottom">
-        <span>© {new Date().getFullYear()} DearSpark. Words kept safe.</span>
+        <span>© {new Date().getFullYear()} DearSpark. Words kept safe. All rights reserved to SparkHub.</span>
         <span>
           <Compass size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
           A spark begins with a thought. A letter preserves it. Time gives it meaning.

@@ -134,3 +134,43 @@
   font-size: 0.78rem;
   color: var(--muted-2);
 }
+
+
+/* -- Privacy + Terms consent ------------------------------- */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft, #c9cfdf);
+}
+
+.consent input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--gold, #e8c07a);
+  cursor: pointer;
+}
+
+.consent input[type='checkbox']:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.consent label { cursor: pointer; }
+
+.consent a {
+  color: var(--gold, #e8c07a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consent a:hover { color: var(--gold-faint, #f3ddb6); }
+
+.consentHint {
+  margin: -4px 0 10px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted-2, #6b7695);
+}

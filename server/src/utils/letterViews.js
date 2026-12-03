@@ -59,6 +59,11 @@ export function ownerView(letter, extra = {}) {
     openedAt: letter.openedAt,
     isAnonymous: letter.isAnonymous,
     isPublic: letter.isPublic,
+    // dual delivery (owner only)
+    deliveryMode: letter.deliveryMode || 'IN_APP',
+    hasShareLink: Boolean(letter.hasShareLink),
+    shareLinkRevoked: Boolean(letter.shareTokenRevoked),
+    shareTokenCreatedAt: letter.shareTokenCreatedAt ?? null,
     createdAt: letter.createdAt,
     updatedAt: letter.updatedAt,
     isMine: true,

@@ -7,9 +7,10 @@ import { PageTransition } from '../components/motion/Motion.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { useDocumentTitle } from '../hooks/index.js';
 import { RECIPIENT_TYPES } from '../utils/constants.js';
+import { FaqSection } from '../components/faq/FaqSection.jsx';
 import s from './StaticPage.module.css';
 
-const CONTACT_EMAIL = 'hello@dearspark.app';
+const CONTACT_EMAIL = 'sparkhub.solutions5@gmail.com';
 
 const ROUTES = {
   about: '/about',
@@ -440,6 +441,8 @@ export default function StaticPage({ page }) {
           ))}
 
           {page === 'contact' ? <ContactBlock /> : null}
+
+          {page === 'how' ? <FaqSection /> : null}
         </div>
 
         <nav className={s.pager} aria-label="Other pages">

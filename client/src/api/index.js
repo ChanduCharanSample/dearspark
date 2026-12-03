@@ -32,6 +32,12 @@ export const lettersApi = {
 };
 
 /* ── Public discover feed ─────────────────────────────────── */
+export const openSparkApi = {
+  /** GET /api/open-spark/:token — safe states; no content before delivery. */
+  get: async (token) => unwrap(await api.get(`/open-spark/${encodeURIComponent(token)}`)),
+  revoke: async (id) => unwrap(await api.post(`/letters/${id}/share/revoke`, {})),
+};
+
 export const discoverApi = {
   list: async (params = {}) => {
     const res = await api.get('/discover', { params });

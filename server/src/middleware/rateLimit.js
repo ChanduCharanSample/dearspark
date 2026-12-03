@@ -46,6 +46,16 @@ export const writeLimiter = rateLimit({
   handler: handler('You are writing too quickly. Take a breath and try again shortly.'),
 });
 
+/** Private-link opening — high-entropy token, tight limit. */
+export const shareLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: skipTests,
+  handler: handler('Slow down a little — Sparks are meant to be read slowly.'),
+});
+
 /** Public discovery feed — keeps scrapers polite. */
 export const readLimiter = rateLimit({
   windowMs: 60 * 1000,
@@ -56,4 +66,4 @@ export const readLimiter = rateLimit({
   handler: handler('Slow down a little — Sparks are meant to be read slowly.'),
 });
 
-export default { apiLimiter, authLimiter, writeLimiter, readLimiter };
+export default { apiLimiter, authLimiter, writeLimiter, readLimiter, shareLimiter };

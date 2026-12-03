@@ -34,6 +34,16 @@ export const DELIVERY_TYPES = Object.freeze({
   SCHEDULED: 'SCHEDULED',
 });
 
+/** How a sealed Spark reaches its recipient — orthogonal to WHEN. */
+export const DELIVERY_MODES = Object.freeze({
+  /** Only a registered recipient's in-app inbox. */
+  IN_APP: 'IN_APP',
+  /** Only an unlisted shareable link; recipient needs no account. */
+  PRIVATE_LINK: 'PRIVATE_LINK',
+  /** Both in-app inbox AND private link; one letter, one delivery. */
+  BOTH: 'BOTH',
+});
+
 export const CATEGORIES = Object.freeze([
   'FUTURE_ME',
   'SOMEONE_SPECIAL',

@@ -97,14 +97,20 @@ export async function deliverSideEffects(letter) {
     const isForSelf =
       letter.recipientType === RECIPIENT_TYPES.SELF || letter.recipientType === RECIPIENT_TYPES.ANONYMOUS;
 
+    // Dual delivery: PRIVATE_LINK-only Sparks skip in-app notification.
+    const deliveryMode = letter.deliveryMode || 'IN_APP';
+    const allowInApp = deliveryMode === 'IN_APP' || deliveryMode === 'BOTH';
+
     if (isForSelf) {
-      await notify({
-        user: letter.sender,
-        type: NOTIFICATION_TYPES.SPARK_DELIVERED,
-        title: 'Your Spark has arrived ✦',
-        message: `The moment you wrote for has come. “${letter.title}” is ready.`,
-        link: `/open/${letter._id}`,
-      });
+      if (allowInApp) {
+        await notify({
+          user: letter.sender,
+          type: NOTIFICATION_TYPES.SPARK_DELIVERED,
+          title: 'Your Spark has arrived ✦',
+          message: `The moment you wrote for has come. “${letter.title}” is ready.`,
+          link: `/open/${letter._id}`,
+        });
+      }
       if (sender?.preferences?.emailOnDelivery !== false) {
         await sendEmail({
           to: sender.email,
@@ -115,7 +121,7 @@ export async function deliverSideEffects(letter) {
     }
 
     // Addressed to a person
-    if (recipientUser) {
+    if (recipientUser && allowInApp) {
       await notify({
         user: recipientUser._id,
         type: NOTIFICATION_TYPES.SPARK_RECEIVED,

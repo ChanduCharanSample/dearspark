@@ -81,6 +81,7 @@ const makeInitialForm = () => ({
   recipientName: '',
   recipientEmail: '',
   isAnonymous: false,
+  deliveryMode: 'IN_APP',
   title: '',
   content: '',
   signature: '',
@@ -144,6 +145,7 @@ export default function WritePage() {
       recipientName: f.recipientName.trim(),
       recipientEmail: f.recipientType === 'PERSON' ? f.recipientEmail.trim() || null : null,
       isAnonymous: Boolean(f.isAnonymous),
+      deliveryMode: f.deliveryMode || 'IN_APP',
     }),
     [],
   );
@@ -549,6 +551,39 @@ export default function WritePage() {
                       );
                     })}
                   </div>
+
+                  {/* ── Dual delivery mode ── */}
+                  <fieldset className={styles.personFields} style={{ border: 'none', padding: '18px 20px', margin: 0 }}>
+                    <legend className={styles.fieldLabel} style={{ padding: 0 }}>How it reaches them</legend>
+                    <div className={cx(styles.grid, styles.gridFour)} style={{ marginTop: 8 }}>
+                      {[
+                        { key: 'IN_APP', label: 'DearSpark Account', hint: 'Send your Spark to someone already on DearSpark.' },
+                        { key: 'PRIVATE_LINK', label: 'Private Shareable Link', hint: 'Create a private link and share your Spark anywhere.' },
+                        { key: 'BOTH', label: 'Both', hint: 'Send it to their DearSpark inbox and share a private link.' },
+                      ].map((m) => {
+                        const on = (form.deliveryMode || 'IN_APP') === m.key;
+                        return (
+                          <button
+                            key={m.key}
+                            type="button"
+                            className={cx(styles.card, on && styles.cardOn)}
+                            onClick={() => { patch({ deliveryMode: m.key }); setStepError(''); }}
+                            aria-pressed={on}
+                          >
+                            <span className={styles.cardBody}>
+                              <strong>{m.label}</strong>
+                              <small>{m.hint}</small>
+                            </span>
+                            {on ? (
+                              <span className={styles.cardCheck} aria-hidden="true">
+                                <Check size={13} strokeWidth={3} />
+                              </span>
+                            ) : null}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
 
                   <AnimatePresence mode="wait">
                     {form.recipientType === 'PERSON' ? (

@@ -26,6 +26,7 @@ const Received = lazy(() => import('./pages/dashboard/Received.jsx'));
 const Write = lazy(() => import('./pages/write/WritePage.jsx'));
 const SparkDetail = lazy(() => import('./pages/SparkDetail.jsx'));
 const OpenSpark = lazy(() => import('./pages/OpenSpark.jsx'));
+const OpenSparkShare = lazy(() => import('./pages/OpenSparkShare.jsx'));
 const Profile = lazy(() => import('./pages/Profile.jsx'));
 
 /* ── Admin ── */
@@ -77,6 +78,9 @@ export default function App() {
           {/* Opening a delivered Spark works signed-in or out — the one-time
               ?k= link from the delivery email carries the authority. */}
           <Route path="open/:id" element={<OpenSpark />} />
+
+          {/* Private shareable letter link — unauthenticated, unlisted. */}
+          <Route path="open-spark/:token" element={<OpenSparkShare />} />
 
           {/* ── Signed-in app ── */}
           <Route element={<RequireAuth />}>
